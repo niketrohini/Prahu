@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Jude! 🥕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#9bd6f2; --sky-deep:#5fb4e0; --navy:#17264a; --carrot:#ff7a1a;
+  --fox:#e8631c; --leaf:#5fa36a; --paper:#ffffff; --ink:#1d2540;
+  --shadow:0 14px 30px rgba(23,38,74,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.6;
+  background:linear-gradient(180deg,var(--sky) 0%,#cfeefc 45%,#fff3e3 100%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Baloo 2','Trebuchet MS',sans-serif;line-height:1.1;color:var(--navy)}
+section{padding:72px 20px;max-width:1040px;margin:0 auto}
+:focus-visible{outline:3px solid var(--carrot);outline-offset:3px}
+
+/* ---------- LOCK SCREEN ---------- */
+#lock{display:none;min-height:100vh;place-items:center;padding:24px;text-align:center}
+body.locked{overflow:hidden}
+body.locked #lock{display:grid}
+body.locked #site{display:none}
+.lock-card{
+  background:#fff;border-radius:26px;padding:38px 28px 34px;max-width:460px;width:100%;
+  box-shadow:var(--shadow);position:relative;
+}
+.padlock{font-size:4rem;line-height:1;display:inline-block;animation:shake 4s ease-in-out infinite}
+.lock-card h1{font-size:clamp(1.9rem,7vw,2.6rem);margin:14px 0 8px}
+.lock-card p{font-size:1.08rem;margin-bottom:22px}
+.lock-card .count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lock-card .count div{background:#fff3e3;box-shadow:none;border:2px solid var(--carrot)}
+.lock-note{margin:22px 0 0!important;font-size:.9rem!important;font-weight:700;color:var(--fox)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;max-width:none}
+.hero-inner{position:relative;z-index:2;padding:20px}
+.badge{
+  display:inline-block;background:var(--navy);color:#fff;padding:8px 18px;border-radius:999px;
+  font-weight:700;font-size:.95rem;letter-spacing:.02em;margin-bottom:18px;
+  animation:drop .9s cubic-bezier(.2,1.4,.4,1) both;
+}
+.hero h1{font-size:clamp(2.8rem,10vw,6rem);animation:drop .9s .15s cubic-bezier(.2,1.4,.4,1) both}
+.hero h1 span{color:var(--carrot);display:inline-block;animation:wiggle 3s 1.5s ease-in-out infinite}
+.hero p.sub{font-size:1.2rem;margin:14px auto 28px;max-width:34ch;animation:drop .9s .3s cubic-bezier(.2,1.4,.4,1) both}
+.btn{
+  font-family:'Baloo 2',sans-serif;font-size:1.2rem;font-weight:700;cursor:pointer;border:0;
+  background:var(--carrot);color:#fff;padding:14px 30px;border-radius:999px;
+  box-shadow:0 6px 0 #c85a08;transition:transform .15s,box-shadow .15s;
+  animation:drop .9s .45s cubic-bezier(.2,1.4,.4,1) both;
+}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c85a08}
+.count div{background:#fff;border-radius:16px;padding:10px 16px;min-width:76px;box-shadow:var(--shadow)}
+.count b{display:block;font:800 1.9rem 'Baloo 2',sans-serif;color:var(--fox)}
+.count small{font-size:.8rem;font-weight:700}
+.count-label{margin-top:34px;font-weight:700}
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floaters i{position:absolute;font-style:normal;font-size:2rem;opacity:.85;animation:rise linear infinite}
+
+/* ---------- LETTER ---------- */
+.letter{
+  background:var(--paper);border-radius:22px;padding:34px 30px;box-shadow:var(--shadow);
+  max-width:640px;margin:0 auto;position:relative;transform:rotate(-1deg);
+}
+.letter::before{content:"🥕";position:absolute;top:-22px;right:26px;font-size:2.4rem;transform:rotate(20deg)}
+.letter h2{font-size:2rem;margin-bottom:12px}
+.letter p{margin-bottom:12px;font-size:1.08rem}
+.sign{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.3rem;color:var(--fox)}
+
+/* ---------- GALLERY ---------- */
+.gallery-title{text-align:center;font-size:clamp(2rem,6vw,3rem);margin-bottom:6px}
+.gallery-sub{text-align:center;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px 26px}
+.polaroid{
+  background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:var(--shadow);
+  transition:transform .3s;
+}
+.polaroid:nth-child(odd){transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2.2deg)}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.frame{
+  aspect-ratio:4/5;overflow:hidden;border-radius:3px;position:relative;
+  background:linear-gradient(135deg,var(--sky-deep),var(--carrot));
+  display:grid;place-items:center;color:#fff;font:700 1rem 'Baloo 2',sans-serif;text-align:center;
+}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.polaroid figcaption{font-family:'Baloo 2',sans-serif;font-weight:600;text-align:center;margin-top:10px;font-size:1.05rem}
+
+/* Photo animation 1: gentle float */
+.a-float{animation:float 4s ease-in-out infinite}
+/* Photo animation 2: slow zoom (Ken Burns) */
+.a-zoom img{animation:kb 9s ease-in-out infinite alternate}
+/* Photo animation 3: pulsing carrot glow ring */
+.a-glow .frame{animation:glow 2.4s ease-in-out infinite}
+/* Photo animation 4: shine sweep */
+.a-shine .frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);
+  transform:translateX(-120%);animation:shine 3.8s ease-in-out infinite;
+}
+/* Photo animation 5: tap for heart burst */
+.a-heart .frame{cursor:pointer}
+.a-heart.pop .frame{animation:pop .5s}
+/* Photo animation 6: peek-a-boo reveal (tilts open on hover/tap) */
+.a-reveal .frame img{transition:clip-path .8s ease;clip-path:inset(0 0 0 0)}
+.a-reveal .frame{cursor:pointer}
+.a-reveal.closed .frame img{clip-path:inset(0 100% 0 0)}
+
+.heart{position:fixed;font-size:1.7rem;pointer-events:none;z-index:50;animation:heartUp 1.3s ease-out forwards}
+
+/* ---------- NIKKI CREDIT ---------- */
+.credit{display:flex;align-items:center;justify-content:center;gap:22px}
+.credit-text{
+  font:800 clamp(1.5rem,4.5vw,2.3rem)/1.15 'Baloo 2','Trebuchet MS',sans-serif;
+  color:var(--navy);text-align:right;max-width:13ch;
+}
+.point{display:inline-block;animation:nudge 1s ease-in-out infinite}
+.credit .polaroid{width:min(250px,42vw);flex:none}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes nudgeDown{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(10px)}}
+@media (max-width:560px){
+  .credit{flex-direction:column;gap:14px}
+  .credit-text{text-align:center;max-width:none}
+  .credit .polaroid{width:min(260px,70vw)}
+  .point{animation-name:nudgeDown}
+}
+
+/* ---------- FOOTER ---------- */
+footer{text-align:center;padding:60px 20px 80px}
+footer h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:8px}
+footer p{margin-bottom:4px}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}8%{transform:rotate(-6deg)}16%{transform:rotate(6deg)}24%{transform:rotate(0)}}
+@keyframes shake{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(6deg)}}
+@keyframes rise{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.18) translate(-2%,-2%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.7)}50%{box-shadow:0 0 0 14px rgba(255,122,26,0)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+@keyframes heartUp{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-140px) scale(1.4)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ============ LOCK SCREEN (shown until the countdown ends) ============ -->
+<div id="lock">
+  <div class="lock-card">
+    <div class="padlock" aria-hidden="true">🔒</div>
+    <h1>Top Secret Case File</h1>
+    <p>This one’s sealed until your birthday, Jude. No peeking! 🐰</p>
+    <div class="count" id="lockCount" role="timer" aria-live="off">
+      <div><b id="cd">--</b><small>days</small></div>
+      <div><b id="ch">--</b><small>hours</small></div>
+      <div><b id="cm">--</b><small>mins</small></div>
+      <div><b id="cs">--</b><small>secs</small></div>
+    </div>
+    <p class="lock-note">It opens by itself when the timer hits zero 🥕</p>
+  </div>
+</div>
+
+<!-- ============ THE REAL SITE (hidden while locked) ============ -->
+<div id="site">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="badge">🐰 Officer Jude · Birthday Division</div>
+    <h1>Happy Birthday,<br><span>Jude!</span></h1>
+    <p class="sub">A Part of the Internet Reserved Just For PRAHU. 🥕</p>
+    <button class="btn" id="partyBtn">Start the party</button>
+    <p class="count-label" id="countLabel"></p>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section>
+  <article class="letter">
+    <h2>Dear Jude,</h2>
+    <!-- ✏️ EDIT THIS MESSAGE: make it yours! -->
+    <p>Happy birthday to the best partner-in-crime a fox could ask for. Thank you for the laughs, the chaos, and for always putting up with me honestly, hoow do u do it? you know, looking that good while being the most kindhearted soul in this planet.</p>
+    <p>I hope this year brings you everything you’re hopping toward, and about a million carrots on the side.</p>
+    <p class="sign">Love, Nikki 🦊</p>
+  </article>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section>
+  <h2 class="gallery-title">Jude’s Photo Case Files</h2>
+  <p class="gallery-sub">Some of them are moving. Poke around. 🕵️</p>
+
+  <div class="grid">
+    <!-- 📸 Put your photos in a folder called "photos" next to this file.
+         Rename them photo1.jpg … photo6.jpg (or change the src names below). -->
+
+    <figure class="polaroid a-float">
+      <div class="frame"><span>photo1.jpg</span><img src="photos/photo1.jpg" alt="Jude" onerror="this.remove()"></div>
+      <figcaption>Case file #1: the legend</figcaption>
+    </figure>
+
+    <figure class="polaroid a-zoom">
+      <div class="frame"><span>photo2.jpg</span><img src="photos/photo2.jpg" alt="Jude" onerror="this.remove()"></div>
+      <figcaption>Zooming in on greatness</figcaption>
+    </figure>
+
+    <figure class="polaroid a-glow">
+      <div class="frame"><span>photo3.jpg</span><img src="photos/photo3.jpg" alt="Jude" onerror="this.remove()"></div>
+      <figcaption>Carrot-powered glow</figcaption>
+    </figure>
+
+    <figure class="polaroid a-shine">
+      <div class="frame"><span>photo4.jpg</span><img src="photos/photo4.jpg" alt="Jude" onerror="this.remove()"></div>
+      <figcaption>Certified sparkle</figcaption>
+    </figure>
+
+    <figure class="polaroid a-heart" id="heartPhoto">
+      <div class="frame" tabindex="0" role="button" aria-label="Tap for hearts"><span>photo5.jpg<br>(tap me!)</span><img src="photos/photo5.jpg" alt="Jude" onerror="this.remove()"></div>
+      <figcaption>Tap for love 💛</figcaption>
+    </figure>
+
+    <figure class="polaroid a-reveal closed" id="revealPhoto">
+      <div class="frame" tabindex="0" role="button" aria-label="Tap to reveal photo"><span>tap to reveal</span><img src="photos/photo6.jpg" alt="Jude" onerror="this.remove()"></div>
+      <figcaption>Let this Diva pass ✋ </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ NIKKI CREDIT ============ -->
+<section>
+  <div class="credit">
+    <p class="credit-text">This dumbass made this for you <span class="point" aria-hidden="true">👉</span></p>
+    <!-- 📸 Your photo goes in photos/nikki.jpg -->
+    <figure class="polaroid a-float">
+      <div class="frame"><span>nikki.jpg</span><img src="photos/nikki.jpg" alt="Nikki" onerror="this.remove()"></div>
+      <figcaption>Nikki 🦊</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <h2>Have the best day, Jude! 🎂</h2>
+  <p>Made with love (and a lot of carrots or CHOCOLATE) by Nikki.
+     There you have it...the big surprise i have been cooking up for nearly 3 months now, Hope u like it 😋 .
+     Also....dont forget to boast off this website to your friends 😎. </p>
+</footer>
+
+</div><!-- /#site -->
+
+<script>
+/* =====================================================
+   ⏰ UNLOCK TIME  (year, month-1, day, hour, minute)
+   Dec 22, 2026 at 12:00 AM in the VISITOR'S local time.
+   To test, set it a minute or two from now, then set it back.
+   ===================================================== */
+var UNLOCK_AT = new Date(2026, 11, 22, 0, 0, 0);
+
+/* 🛠️ Preview shortcut: add #preview to the URL to peek past the lock.
+   Delete this line before you send her the link! */
+var PREVIEW = location.hash === '#preview';
+
+/* ---- confetti (used by the party button and the unlock moment) ---- */
+function confetti(){
+  var items=['🥕','🎉','🎂','🐰','🦊','🎈','✨'];
+  for(var i=0;i<40;i++){
+    (function(i){
+      setTimeout(function(){
+        var e=document.createElement('div');
+        e.textContent=items[Math.floor(Math.random()*items.length)];
+        e.style.cssText='position:fixed;top:-40px;z-index:60;pointer-events:none;font-size:'+(1.4+Math.random()*1.4)+'rem;left:'+(Math.random()*100)+'vw';
+        document.body.appendChild(e);
+        var fall=e.animate([
+          {transform:'translateY(0) rotate(0)',opacity:1},
+          {transform:'translateY('+(window.innerHeight+80)+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:1}
+        ],{duration:2200+Math.random()*1800,easing:'ease-in'});
+        fall.onfinish=function(){e.remove()};
+      },i*60);
+    })(i);
+  }
+}
+
+/* ---- lock / unlock ---- */
+var lockTimer=null;
+function unlock(withConfetti){
+  if(lockTimer) clearInterval(lockTimer);
+  document.body.classList.remove('locked');
+  window.scrollTo(0,0);
+  var now=new Date(), label=document.getElementById('countLabel');
+  label.textContent = (now.getMonth()===11 && now.getDate()===22)
+    ? '🎉 It’s today! Happy birthday, Jude! 🎉'
+    : '🎉 Birthday mode: unlocked! 🎉';
+  if(withConfetti) confetti();
+}
+
+(function(){
+  if(PREVIEW || new Date() >= UNLOCK_AT){ unlock(false); return; }
+
+  var d=document.getElementById('cd'),h=document.getElementById('ch'),
+      m=document.getElementById('cm'),s=document.getElementById('cs');
+  function tick(){
+    var diff=UNLOCK_AT - new Date();
+    if(diff<=0){ unlock(true); return; }
+    var sec=Math.floor(diff/1000);
+    d.textContent=Math.floor(sec/86400);
+    h.textContent=String(Math.floor(sec%86400/3600)).padStart(2,'0');
+    m.textContent=String(Math.floor(sec%3600/60)).padStart(2,'0');
+    s.textContent=String(sec%60).padStart(2,'0');
+  }
+  tick();
+  lockTimer=setInterval(tick,1000);
+})();
+
+/* ---- floating carrots in the hero ---- */
+(function(){
+  var box=document.getElementById('floaters'), icons=['🥕','🐰','🦊','🎈','⭐'];
+  for(var i=0;i<14;i++){
+    var el=document.createElement('i');
+    el.textContent=icons[i%icons.length];
+    el.style.left=(Math.random()*95)+'%';
+    el.style.fontSize=(1.4+Math.random()*1.6)+'rem';
+    el.style.animationDuration=(12+Math.random()*12)+'s';
+    el.style.animationDelay=(-Math.random()*20)+'s';
+    box.appendChild(el);
+  }
+})();
+
+/* ---- party button: carrot confetti ---- */
+document.getElementById('partyBtn').addEventListener('click',function(){
+  confetti();
+  document.querySelector('.letter').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ---- heart burst photo ---- */
+(function(){
+  var fig=document.getElementById('heartPhoto'), frame=fig.querySelector('.frame');
+  function burst(){
+    var r=frame.getBoundingClientRect();
+    fig.classList.remove('pop'); void fig.offsetWidth; fig.classList.add('pop');
+    for(var i=0;i<8;i++){
+      var h=document.createElement('span');
+      h.className='heart'; h.textContent=['💛','🧡','🥕','💖'][i%4];
+      h.style.left=(r.left+Math.random()*r.width)+'px';
+      h.style.top=(r.top+r.height*0.6+Math.random()*40)+'px';
+      h.style.animationDelay=(i*70)+'ms';
+      document.body.appendChild(h);
+      setTimeout(function(x){return function(){x.remove()}}(h),1700);
+    }
+  }
+  frame.addEventListener('click',burst);
+  frame.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();burst()}});
+})();
+
+/* ---- peek-a-boo reveal photo ---- */
+(function(){
+  var fig=document.getElementById('revealPhoto'), frame=fig.querySelector('.frame');
+  function toggle(){fig.classList.toggle('closed')}
+  frame.addEventListener('click',toggle);
+  frame.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+})();
+</script>
+</body>
+</html>
